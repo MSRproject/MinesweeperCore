@@ -31,8 +31,8 @@ namespace MinesweeperCore
     internal class Board
     {
         // magasság x szélesség
-        int Height;
-        int Width;
+        private int Height;
+        private int Width;
 
         CellStatus[,] Status;
         Cell[,] Undercover;
