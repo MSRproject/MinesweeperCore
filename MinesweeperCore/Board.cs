@@ -34,10 +34,12 @@ namespace MinesweeperCore
         private int Height;
         private int Width;
 
-        CellStatus[,] Status;
-        Cell[,] Undercover;
+        private int MineCount;
 
-        public Board(int height, int width)
+        public CellStatus[,] Status;
+        public Cell[,] Undercover;
+
+        public Board(int height, int width, int mines)
         {
             Height = height;
             Width = width;
@@ -46,6 +48,7 @@ namespace MinesweeperCore
             Undercover = new Cell[Height,Width];
 
             InitializeBoard();
+            MineGenerator mineGenerator = new MineGenerator(Undercover, mines);
         }
         void InitializeBoard()
         {
