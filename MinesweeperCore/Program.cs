@@ -12,6 +12,10 @@ namespace MinesweeperCore
 
             Board board = new Board(9, 10, 12, FirstClick); // magasság x szélesség
 
+            Dig dig = new Dig(board.Status, board.Undercover);
+
+            dig.DigCell(1, 1);
+
             Console.WriteLine("==== A letakart tábla =====");
             for (int i = 0; i < board.Undercover.GetLength(0); i++)
             {
