@@ -1,4 +1,6 @@
-﻿namespace MinesweeperCore
+﻿using System.Drawing;
+
+namespace MinesweeperCore
 {
     internal class Program
     {
@@ -6,7 +8,9 @@
         {
             Console.WriteLine("Hello, World!");
 
-            Board board = new Board(9, 10, 12); // magasság x szélesség
+            Point FirstClick = new Point(0, 0);
+
+            Board board = new Board(9, 10, 12, FirstClick); // magasság x szélesség
 
             for (int i = 0; i < board.Undercover.GetLength(0); i++)
             {

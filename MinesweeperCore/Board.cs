@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Drawing;
 using System.Text;
 
 namespace MinesweeperCore
@@ -54,7 +55,8 @@ namespace MinesweeperCore
         /// <param name="height">Magasság</param>
         /// <param name="width">Szélesség</param>
         /// <param name="mines">Aknák száma</param>
-        public Board(int height, int width, int mines)
+        /// <param name="FirstClick">Első kattintás pozíciója</param>
+        public Board(int height, int width, int mines, Point FirstClick)
         {
             Height = height;
             Width = width;
@@ -64,7 +66,7 @@ namespace MinesweeperCore
             Undercover = new Cell[Height,Width];
 
             InitializeBoard();
-            MineGenerator mineGenerator = new MineGenerator(Undercover, MineCount); // aknák és a számok generálása
+            MineGenerator mineGenerator = new MineGenerator(Undercover, MineCount, FirstClick); // aknák és a számok generálása
         }
         /// <summary>
         /// A tábla feltöltéése letakart üres cellákkal
