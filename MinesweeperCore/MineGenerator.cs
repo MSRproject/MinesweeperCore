@@ -30,7 +30,7 @@ namespace MinesweeperCore
         /// <param name="FirstClick">Első kattintás pozíciója</param>
         private void PlaceMines(int count, Point FirstClick)
         {
-            Random r = new Random();
+            Random r = new Random(9165);
             int PlacedMines = 0;
 
             BlacklistCells(FirstClick); // kezdő cellák kitiltása a cellák közül ahol lehet akna
