@@ -12,11 +12,13 @@ namespace MinesweeperCore
 
             Board board = new Board(9, 10, 12, FirstClick); // magasság x szélesség
 
-            Dig dig = new Dig(board.Status, board.Undercover);
+            GameOver gameOver = new GameOver(board.Status, board.Undercover);
+
+            Dig dig = new Dig(board.Status, board.Undercover, gameOver);
 
             dig.DigCell(1, 1);
 
-            StatusCycle statusCycle = new StatusCycle(board.Status);
+            StatusCycle statusCycle = new StatusCycle(board.Status, gameOver);
 
             statusCycle.Cycle(3, 2);
 

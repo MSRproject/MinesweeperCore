@@ -7,10 +7,12 @@ namespace MinesweeperCore
     internal class StatusCycle
     {
         private CellStatus[,] Board;
+        private GameOver gameOver;
         
-        public StatusCycle(CellStatus[,] board)
+        public StatusCycle(CellStatus[,] board, GameOver _gameOver)
         {
             Board = board;
+            gameOver = _gameOver;
         }
 
         /// <summary>
@@ -20,6 +22,8 @@ namespace MinesweeperCore
         /// <param name="column">Oszlop</param>
         public void Cycle(int row, int column)
         {
+            if (gameOver.IsGameOver()) return;
+
             switch (Board[row, column])
             {
                 case CellStatus.Uncovered:
