@@ -5,6 +5,9 @@ using System.Text;
 
 namespace MinesweeperCore
 {
+    /// <summary>
+    /// adatok amikkel tárolva van, hogy melyik mezőt látja és hogyan a játékos
+    /// </summary>
     public enum CellStatus
     {
         Questioned = -2,
@@ -14,6 +17,9 @@ namespace MinesweeperCore
         
 
     }
+    /// <summary>
+    /// ezekből az elemekből van a tábla felépítve ami a kezdéskor le van fedve
+    /// </summary>
     public enum Cell
     {
         Mine = -1,
@@ -28,6 +34,9 @@ namespace MinesweeperCore
         Eight = 8
     }
 
+    /// <summary>
+    /// Játéktábla
+    /// </summary>
     internal class Board
     {
         // magasság x szélesség
@@ -39,6 +48,12 @@ namespace MinesweeperCore
         public CellStatus[,] Status;
         public Cell[,] Undercover;
 
+        /// <summary>
+        /// Tábla létrehozás
+        /// </summary>
+        /// <param name="height">Magasság</param>
+        /// <param name="width">Szélesség</param>
+        /// <param name="mines">Aknák száma</param>
         public Board(int height, int width, int mines)
         {
             Height = height;
@@ -48,8 +63,11 @@ namespace MinesweeperCore
             Undercover = new Cell[Height,Width];
 
             InitializeBoard();
-            MineGenerator mineGenerator = new MineGenerator(Undercover, mines);
+            MineGenerator mineGenerator = new MineGenerator(Undercover, mines); // aknák és a számok generálása
         }
+        /// <summary>
+        /// A tábla feltöltéése letakart üres cellákkal
+        /// </summary>
         void InitializeBoard()
         {
             for (int row = 0; row < Height; row++)
