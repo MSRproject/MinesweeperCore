@@ -16,6 +16,19 @@ namespace MinesweeperCore
 
             dig.DigCell(1, 1);
 
+            StatusCycle statusCycle = new StatusCycle(board.Status);
+
+            statusCycle.Cycle(5, 5);
+            statusCycle.Cycle(6, 6);
+            statusCycle.Cycle(6, 6);
+            statusCycle.Cycle(7, 7);
+            statusCycle.Cycle(7, 7);
+            statusCycle.Cycle(7, 7);
+            statusCycle.Cycle(8, 8);
+            statusCycle.Cycle(8, 8);
+            statusCycle.Cycle(8, 8);
+            statusCycle.Cycle(8, 8);
+
             Console.WriteLine("==== A letakart tábla =====");
             for (int i = 0; i < board.Undercover.GetLength(0); i++)
             {
