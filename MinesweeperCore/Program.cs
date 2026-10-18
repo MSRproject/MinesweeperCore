@@ -12,6 +12,7 @@ namespace MinesweeperCore
 
             Board board = new Board(9, 10, 12, FirstClick); // magasság x szélesség
 
+            Console.WriteLine("==== A letakart tábla =====");
             for (int i = 0; i < board.Undercover.GetLength(0); i++)
             {
                 for (int j = 0; j < board.Undercover.GetLength(1); j++)
@@ -21,6 +22,25 @@ namespace MinesweeperCore
                 Console.WriteLine();
             }
 
+            Console.WriteLine("\n==== A megjelenített tábla =====");
+            for (int i = 0; i < board.Undercover.GetLength(0); i++)
+            {
+                for (int j = 0; j < board.Undercover.GetLength(1); j++)
+                {
+                    switch (board.Status[i,j])
+                    {
+                        case CellStatus.Covered:
+                            Console.Write("█"); break;
+                        case CellStatus.Uncovered:
+                            Console.Write((int)board.Undercover[i, j] == -1 ? "%" : (int)board.Undercover[i, j]); break;
+                        case CellStatus.Questioned:
+                            Console.Write("?"); break;
+                        case CellStatus.Flagged:
+                            Console.Write("⚑"); break;
+                    }
+                }
+                Console.WriteLine();
+            }
             Console.ReadKey();
         }
     }
