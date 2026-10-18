@@ -53,7 +53,7 @@ namespace MinesweeperCore
                         case CellStatus.Questioned:
                             Console.Write("?"); break;
                         case CellStatus.Flagged:
-                            Console.Write("⚑"); break;
+                            Console.Write("!"); break;
                     }
                 }
                 Console.WriteLine();
