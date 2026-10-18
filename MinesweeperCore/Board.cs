@@ -58,12 +58,13 @@ namespace MinesweeperCore
         {
             Height = height;
             Width = width;
+            MineCount = mines;
 
             Status = new CellStatus[Height, Width];
             Undercover = new Cell[Height,Width];
 
             InitializeBoard();
-            MineGenerator mineGenerator = new MineGenerator(Undercover, mines); // aknák és a számok generálása
+            MineGenerator mineGenerator = new MineGenerator(Undercover, MineCount); // aknák és a számok generálása
         }
         /// <summary>
         /// A tábla feltöltéése letakart üres cellákkal
