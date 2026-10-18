@@ -119,7 +119,7 @@ namespace MinesweeperCore
         /// </summary>
         /// <param name="row">Sor</param>
         /// <param name="column">Oszolp</param>
-        /// <returns></returns>
+        /// <returns>Létezik-e az adott cella</returns>
         private bool IsValidCoordinate(int row, int column)
         {
             return row >= 0 && row < Board.GetLength(0) && column >= 0 && column < Board.GetLength(1);
