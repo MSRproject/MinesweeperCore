@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data.Common;
 using System.Drawing;
 using System.Text;
 using static System.Runtime.InteropServices.JavaScript.JSType;
@@ -10,6 +11,7 @@ namespace MinesweeperCore
     {
         CellStatus[,] Board;
         Cell[,] Undercover;
+
         /// <summary>
         /// Cella kiásó rendszer
         /// </summary>
@@ -50,6 +52,55 @@ namespace MinesweeperCore
                 DigCell(row + 1, column + 1); //jobb-le
             }
         }
+
+        public void EasyMine(int row, int column)
+        {
+            if (Undercover[row, column] == Cell.Empty) return;
+
+            int FlagCount = CalculateNeighbourFlags(row, column);
+            if (FlagCount != (int)Undercover[row, column]) return;
+
+            DigNeighbours(row, column);
+        }
+
+        /// <summary>
+        /// Környező zászlók megszámolása
+        /// </summary>
+        /// <param name="row">Sor</param>
+        /// <param name="column">Oszlop</param>
+        /// <returns>Hány zászló van a megadott mező körül.</returns>
+        private int CalculateNeighbourFlags(int row, int column)
+        {
+            int FlagCount = 0;
+            if (IsValidCoordinate(row - 1, column - 1)) if (Board[row - 1, column - 1] == CellStatus.Flagged) FlagCount++;
+            if (IsValidCoordinate(row - 1, column)) if (Board[row - 1, column] == CellStatus.Flagged) FlagCount++;
+            if (IsValidCoordinate(row - 1, column + 1)) if (Board[row - 1, column + 1] == CellStatus.Flagged) FlagCount++;
+            if (IsValidCoordinate(row, column - 1)) if (Board[row, column - 1] == CellStatus.Flagged) FlagCount++;
+            if (IsValidCoordinate(row, column + 1)) if (Board[row, column + 1] == CellStatus.Flagged) FlagCount++;
+            if (IsValidCoordinate(row + 1, column - 1)) if (Board[row + 1, column - 1] == CellStatus.Flagged) FlagCount++;
+            if (IsValidCoordinate(row + 1, column)) if (Board[row + 1, column] == CellStatus.Flagged) FlagCount++;
+            if (IsValidCoordinate(row + 1, column + 1)) if (Board[row + 1, column + 1] == CellStatus.Flagged) FlagCount++;
+
+            return FlagCount;
+        }
+
+        /// <summary>
+        /// Környező nem zászlózott területek kiásása
+        /// </summary>
+        /// <param name="row"></param>
+        /// <param name="column"></param>
+        private void DigNeighbours(int row, int column)
+        {
+            if (IsValidCoordinate(row - 1, column - 1)) if (Board[row - 1, column - 1] != CellStatus.Flagged) DigCell(row - 1, column - 1);
+            if (IsValidCoordinate(row - 1, column)) if (Board[row - 1, column] != CellStatus.Flagged) DigCell(row - 1, column);
+            if (IsValidCoordinate(row - 1, column + 1)) if (Board[row - 1, column + 1] != CellStatus.Flagged) DigCell(row - 1, column + 1);
+            if (IsValidCoordinate(row, column - 1)) if (Board[row, column - 1] != CellStatus.Flagged) DigCell(row, column - 1);
+            if (IsValidCoordinate(row, column + 1)) if (Board[row, column + 1] != CellStatus.Flagged) DigCell(row, column + 1);
+            if (IsValidCoordinate(row + 1, column - 1)) if (Board[row + 1, column - 1] != CellStatus.Flagged) DigCell(row + 1, column - 1);
+            if (IsValidCoordinate(row + 1, column)) if (Board[row + 1, column] != CellStatus.Flagged) DigCell(row + 1, column);
+            if (IsValidCoordinate(row + 1, column + 1)) if (Board[row + 1, column + 1] != CellStatus.Flagged) DigCell(row + 1, column + 1);
+        }
+
         /// <summary>
         /// Koordináta ellenőrzése, hogy létezik-e
         /// </summary>
