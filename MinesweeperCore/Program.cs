@@ -12,7 +12,7 @@
             {
                 for (int j = 0; j < board.Undercover.GetLength(1); j++)
                 {
-                    Console.Write(board.Undercover[i, j]);
+                    Console.Write((int)board.Undercover[i, j] == -1 ? "%" : (int)board.Undercover[i, j]);
                 }
                 Console.WriteLine();
             }
