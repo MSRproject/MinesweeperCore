@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace MinesweeperCore
+﻿namespace MinesweeperCore
 {
     /// <summary>
     /// Ez az osztály segít, hoyg rövidebb, szebb és könnyebb kóddal lehessen dolgozni a szomszédos cellákkal

@@ -1,11 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Data.Common;
-using System.Drawing;
-using System.Text;
-using static System.Runtime.InteropServices.JavaScript.JSType;
-
-namespace MinesweeperCore
+﻿namespace MinesweeperCore
 {
     public class Dig
     {
