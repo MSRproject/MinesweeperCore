@@ -44,7 +44,7 @@ namespace MinesweeperCore
         /// <param name="column">Oszlp</param>
         private void DigRecursive(int row, int column)
         {
-            if (!IsValidCoordinate(row, column)) return; // biztonsági ellenőrzés, hogy ne próbáljon kiásni nem létező cellát
+            if (!IsValid(row, column)) return; // biztonsági ellenőrzés, hogy ne próbáljon kiásni nem létező cellát
 
             CellStatus ClickedCellStatus = Board[row, column];
             Cell ClickedCell = Undercover[row, column];
@@ -56,14 +56,7 @@ namespace MinesweeperCore
 
             if (ClickedCell == Cell.Empty)
             {
-                DigRecursive(row - 1, column - 1); //bal-fel
-                DigRecursive(row - 1, column); //fel
-                DigRecursive(row - 1, column + 1); //jobb-fel
-                DigRecursive(row, column - 1); //bal
-                DigRecursive(row, column + 1); //jobb
-                DigRecursive(row + 1, column - 1); //bal-le
-                DigRecursive(row + 1, column); //le
-                DigRecursive(row + 1, column + 1); //jobb-le
+                DigNeighbours(row, column);
             }
         }
 
@@ -88,17 +81,22 @@ namespace MinesweeperCore
         /// <returns>Hány zászló van a megadott mező körül.</returns>
         private int CalculateNeighbourFlags(int row, int column)
         {
-            int FlagCount = 0;
-            if (IsValidCoordinate(row - 1, column - 1)) if (Board[row - 1, column - 1] == CellStatus.Flagged) FlagCount++;
-            if (IsValidCoordinate(row - 1, column)) if (Board[row - 1, column] == CellStatus.Flagged) FlagCount++;
-            if (IsValidCoordinate(row - 1, column + 1)) if (Board[row - 1, column + 1] == CellStatus.Flagged) FlagCount++;
-            if (IsValidCoordinate(row, column - 1)) if (Board[row, column - 1] == CellStatus.Flagged) FlagCount++;
-            if (IsValidCoordinate(row, column + 1)) if (Board[row, column + 1] == CellStatus.Flagged) FlagCount++;
-            if (IsValidCoordinate(row + 1, column - 1)) if (Board[row + 1, column - 1] == CellStatus.Flagged) FlagCount++;
-            if (IsValidCoordinate(row + 1, column)) if (Board[row + 1, column] == CellStatus.Flagged) FlagCount++;
-            if (IsValidCoordinate(row + 1, column + 1)) if (Board[row + 1, column + 1] == CellStatus.Flagged) FlagCount++;
+            int flagCount = 0;
 
-            return FlagCount;
+            for (int i = 0; i < GridHelper.NeighbourCount; i++)
+            {
+                int neighbourRow = row + GridHelper.RowOffsets[i];
+                int neighbourColumn = column + GridHelper.ColumnOffsets[i];
+
+                if (!IsValid(neighbourRow, neighbourColumn)) continue;
+
+                if (Board[neighbourRow, neighbourColumn] == CellStatus.Flagged)
+                {
+                    flagCount++;
+                }
+            }
+
+            return flagCount;
         }
 
         /// <summary>
@@ -108,25 +106,23 @@ namespace MinesweeperCore
         /// <param name="column"></param>
         private void DigNeighbours(int row, int column)
         {
-            if (IsValidCoordinate(row - 1, column - 1)) if (Board[row - 1, column - 1] != CellStatus.Flagged) DigRecursive(row - 1, column - 1);
-            if (IsValidCoordinate(row - 1, column)) if (Board[row - 1, column] != CellStatus.Flagged) DigRecursive(row - 1, column);
-            if (IsValidCoordinate(row - 1, column + 1)) if (Board[row - 1, column + 1] != CellStatus.Flagged) DigRecursive(row - 1, column + 1);
-            if (IsValidCoordinate(row, column - 1)) if (Board[row, column - 1] != CellStatus.Flagged) DigRecursive(row, column - 1);
-            if (IsValidCoordinate(row, column + 1)) if (Board[row, column + 1] != CellStatus.Flagged) DigRecursive(row, column + 1);
-            if (IsValidCoordinate(row + 1, column - 1)) if (Board[row + 1, column - 1] != CellStatus.Flagged) DigRecursive(row + 1, column - 1);
-            if (IsValidCoordinate(row + 1, column)) if (Board[row + 1, column] != CellStatus.Flagged) DigRecursive(row + 1, column);
-            if (IsValidCoordinate(row + 1, column + 1)) if (Board[row + 1, column + 1] != CellStatus.Flagged) DigRecursive(row + 1, column + 1);
+            for (int i = 0; i < GridHelper.NeighbourCount; i++)
+            {
+                int neighbourRow = row + GridHelper.RowOffsets[i];
+                int neighbourColumn = column + GridHelper.ColumnOffsets[i];
+                DigRecursive(neighbourRow, neighbourColumn);
+            }
         }
 
         /// <summary>
-        /// Koordináta ellenőrzése, hogy létezik-e
+        /// Koordináta ellenőrzése, hogy létezik-e a táblán
         /// </summary>
         /// <param name="row">Sor</param>
-        /// <param name="column">Oszolp</param>
+        /// <param name="column">Oszlop</param>
         /// <returns>Létezik-e az adott cella</returns>
-        private bool IsValidCoordinate(int row, int column)
+        private bool IsValid(int row, int column)
         {
-            return row >= 0 && row < Board.GetLength(0) && column >= 0 && column < Board.GetLength(1);
+            return GridHelper.IsValid(Board.GetLength(0), Board.GetLength(1), row, column);
         }
     }
 }

@@ -58,14 +58,12 @@ namespace MinesweeperCore
         /// <param name="column">Oszlop</param>
         private void IncreaseNeighbours(int row, int column)
         {
-            SafeIncrease(row - 1, column - 1); // bal felül
-            SafeIncrease(row - 1, column); // felül
-            SafeIncrease(row - 1, column + 1); // jobb felül
-            SafeIncrease(row, column - 1); // bal
-            SafeIncrease(row, column + 1); // jobb
-            SafeIncrease(row + 1, column - 1); // bal alul
-            SafeIncrease(row + 1, column); // alul
-            SafeIncrease(row + 1, column + 1); // jobb alul
+            for (int i = 0; i < GridHelper.NeighbourCount; i++)
+            {
+                int neighbourRow = row + GridHelper.RowOffsets[i];
+                int neighbourColumn = column + GridHelper.ColumnOffsets[i];
+                SafeIncrease(neighbourRow, neighbourColumn);
+            }
         }
         /// <summary>
         /// Biztonságos növelés, hogy táblán kívüli index ne legyen növelve
@@ -74,10 +72,10 @@ namespace MinesweeperCore
         /// <param name="column">Oszlop</param>
         private void SafeIncrease(int row, int column)
         {
-            if (row >= 0 && row < Board.GetLength(0) && column >= 0 && column < Board.GetLength(1) && Board[row, column] != Cell.Mine)
-            {
-                Board[row, column] += 1;
-            }
+            if (!IsValid(row, column)) return;
+            if (Board[row, column] == Cell.Mine) return;
+
+            Board[row, column] += 1;
         }
 
         /// <summary>
@@ -90,14 +88,12 @@ namespace MinesweeperCore
             int column = FirstClick.Y;
 
             BlacklistedCells.Add(FirstClick);
-            if (IsValidCoordinate(row - 1, column - 1)) BlacklistedCells.Add(new Point(row - 1, column - 1));
-            if (IsValidCoordinate(row - 1, column)) BlacklistedCells.Add(new Point(row - 1, column));
-            if (IsValidCoordinate(row - 1, column + 1)) BlacklistedCells.Add(new Point(row -1 , column +1));
-            if (IsValidCoordinate(row , column - 1)) BlacklistedCells.Add(new Point(row, column - 1));
-            if (IsValidCoordinate(row, column + 1)) BlacklistedCells.Add(new Point(row, column + 1));
-            if (IsValidCoordinate(row + 1, column - 1)) BlacklistedCells.Add(new Point(row + 1, column - 1));
-            if (IsValidCoordinate(row + 1, column)) BlacklistedCells.Add(new Point(row + 1, column));
-            if (IsValidCoordinate(row + 1, column + 1)) BlacklistedCells.Add(new Point(row + 1, column + 1));
+            for (int i = 0; i < GridHelper.NeighbourCount; i++)
+            {
+                int neighbourRow = row + GridHelper.RowOffsets[i];
+                int neighbourColumn = column + GridHelper.ColumnOffsets[i];
+                BlacklistedCells.Add(new Point(neighbourRow, neighbourColumn));
+            }
         }
 
         /// <summary>
@@ -115,14 +111,14 @@ namespace MinesweeperCore
         }
 
         /// <summary>
-        /// Koordináta ellenőrzése, hogy létezik-e
+        /// Koordináta ellenőrzése, hogy létezik-e a táblán
         /// </summary>
         /// <param name="row">Sor</param>
-        /// <param name="column">Oszolp</param>
+        /// <param name="column">Oszlop</param>
         /// <returns>Létezik-e az adott cella</returns>
-        private bool IsValidCoordinate(int row, int column)
+        private bool IsValid(int row, int column)
         {
-            return row >= 0 && row < Board.GetLength(0) && column >= 0 && column < Board.GetLength(1);
+            return GridHelper.IsValid(Board.GetLength(0), Board.GetLength(1), row, column);
         }
     }
 }
