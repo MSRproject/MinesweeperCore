@@ -43,13 +43,12 @@ namespace MinesweeperCore
         // magasság x szélesség
         private int Height;
         private int Width;
-
         private int MineCount;
+        public Point FirstClick;
+        public int? Seed;
 
         public CellStatus[,] Status;
         public Cell[,] Undercover;
-
-        public int? Seed;
 
         /// <summary>
         /// Tábla létrehozás
@@ -57,26 +56,27 @@ namespace MinesweeperCore
         /// <param name="height">Magasság</param>
         /// <param name="width">Szélesség</param>
         /// <param name="mines">Aknák száma</param>
-        /// <param name="FirstClick">Első kattintás pozíciója</param>
-        public Board(int height, int width, int mines, Point FirstClick, int? seed = null)
+        /// <param name="firstClick">Első kattintás pozíciója</param>
+        public Board(int height, int width, int mines, Point firstClick, int? seed = null)
         {
             Height = height;
             Width = width;
             MineCount = mines;
-
-            Status = new CellStatus[Height, Width];
-            Undercover = new Cell[Height,Width];
-
+            FirstClick = firstClick;
             Seed = seed;
 
             InitializeBoard();
-            MineGenerator mineGenerator = new MineGenerator(Undercover, MineCount, FirstClick, GetValidSeed(Seed)); // aknák és a számok generálása
+            PlaceMines();
         }
+
         /// <summary>
         /// A tábla feltöltéése letakart üres cellákkal
         /// </summary>
         void InitializeBoard()
         {
+            Status = new CellStatus[Height, Width];
+            Undercover = new Cell[Height, Width];
+
             for (int row = 0; row < Height; row++)
             {
                 for (int column = 0; column < Width; column++)
@@ -86,6 +86,18 @@ namespace MinesweeperCore
                 }
             }
         }
+        /// <summary>
+        /// // aknák és a számok generáltatása
+        /// </summary>
+        void PlaceMines()
+        {
+            MineGenerator mineGenerator = new MineGenerator(Undercover, MineCount, FirstClick, GetValidSeed(Seed));
+        }
+        /// <summary>
+        /// Ha nincs seed megadva akkor random legyen.
+        /// </summary>
+        /// <param name="seed">előre megadott seed vagy null</param>
+        /// <returns>érvényes seed ami nem null</returns>
         int GetValidSeed(int? seed)
         {
             int validSeed = Seed == null ? DateTime.Now.Millisecond : (int)seed;
