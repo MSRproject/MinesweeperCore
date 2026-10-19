@@ -17,10 +17,10 @@ namespace MinesweeperCore
         /// <param name="board">Játéktábla</param>
         /// <param name="count">Aknák száma</param>
         /// <param name="FirstClick">Első kattintás helye</param>
-        public MineGenerator(Cell[,] board, int count, Point FirstClick)
+        public MineGenerator(Cell[,] board, int count, Point FirstClick, int seed)
         {
             Board = board;
-            PlaceMines(count, FirstClick);
+            PlaceMines(count, FirstClick, seed);
         }
 
         /// <summary>
@@ -28,9 +28,9 @@ namespace MinesweeperCore
         /// </summary>
         /// <param name="count">Aknák száma</param>
         /// <param name="FirstClick">Első kattintás pozíciója</param>
-        private void PlaceMines(int count, Point FirstClick)
+        private void PlaceMines(int count, Point FirstClick, int seed)
         {
-            Random r = new Random(9165);
+            Random r = new Random(seed);
             int PlacedMines = 0;
 
             BlacklistCells(FirstClick); // kezdő cellák kitiltása a cellák közül ahol lehet akna

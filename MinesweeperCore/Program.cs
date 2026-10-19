@@ -10,7 +10,7 @@ namespace MinesweeperCore
 
             Point FirstClick = new Point(0, 0);
 
-            Board board = new Board(9, 10, 12, FirstClick); // magasság x szélesség
+            Board board = new Board(9, 10, 12, FirstClick, 9165); // magasság x szélesség
 
             GameOver gameOver = new GameOver(board.Status, board.Undercover);
 
@@ -53,6 +53,9 @@ namespace MinesweeperCore
                 }
                 Console.WriteLine();
             }
+
+            Console.WriteLine("\nA tábla seedje: " + board.Seed);
+
             Console.ReadKey();
         }
     }
