@@ -37,8 +37,8 @@ namespace MinesweeperCore
     public class Board
     {
         // magasság x szélesség
-        private readonly int Height;
-        private readonly int Width;
+        private readonly int _height;
+        private readonly int _width;
         public int MineCount { get; private set; }
         public Point FirstClick { get; private set; }
         public int? Seed { get; private set; }
@@ -51,9 +51,9 @@ namespace MinesweeperCore
             get
             {
                 int count = 0;
-                for (int row = 0; row < Height; row++)
+                for (int row = 0; row < _height; row++)
                 {
-                    for (int column = 0; column < Width; column++)
+                    for (int column = 0; column < _width; column++)
                     {
                         if (Status[row, column] == CellStatus.Flagged)
                         {
@@ -75,8 +75,8 @@ namespace MinesweeperCore
         /// <param name="firstClick">Első kattintás pozíciója</param>
         public Board(int height, int width, int mines, Point firstClick, int? seed = null)
         {
-            Height = height;
-            Width = width;
+            _height = height;
+            _width = width;
             MineCount = mines;
             FirstClick = firstClick;
             Seed = seed;
@@ -90,12 +90,12 @@ namespace MinesweeperCore
         /// </summary>
         private void InitializeBoard()
         {
-            Status = new CellStatus[Height, Width];
-            Undercover = new Cell[Height, Width];
+            Status = new CellStatus[_height, _width];
+            Undercover = new Cell[_height, _width];
 
-            for (int row = 0; row < Height; row++)
+            for (int row = 0; row < _height; row++)
             {
-                for (int column = 0; column < Width; column++)
+                for (int column = 0; column < _width; column++)
                 {
                     Status[row, column] = CellStatus.Covered;
                     Undercover[row, column] = Cell.Empty;

@@ -2,20 +2,20 @@
 {
     public class Dig
     {
-        private readonly CellStatus[,] Board;
-        private readonly Cell[,] Undercover;
-        private readonly GameOver gameOver;
+        private readonly CellStatus[,] _board;
+        private readonly Cell[,] _undercover;
+        private readonly GameOver _gameOver;
 
         /// <summary>
         /// Cella kiásó rendszer
         /// </summary>
         /// <param name="board">Játéktábla cellák státusza (cover, uncovered, stb...)</param>
         /// <param name="undercover">Játéktábla számok és aknák</param>
-        public Dig(CellStatus[,] board, Cell[,] undercover, GameOver _gameOver)
+        public Dig(CellStatus[,] board, Cell[,] undercover, GameOver gameOver)
         {
-            Board = board;
-            Undercover = undercover;
-            gameOver = _gameOver;
+            _board = board;
+            _undercover = undercover;
+            _gameOver = gameOver;
         }
 
         /// <summary>
@@ -25,9 +25,9 @@
         /// <param name="column">Oszlop</param>
         public void DigCell(int row, int column)
         {
-            if (gameOver.IsGameOver()) return; // vesztés esetén nem lehet tovább ásni
+            if (_gameOver.IsGameOver()) return; // vesztés esetén nem lehet tovább ásni
             DigRecursive(row, column);
-            gameOver.CheckGameOver();
+            _gameOver.CheckGameOver();
         }
 
         /// <summary>
@@ -39,15 +39,15 @@
         {
             if (!IsValid(row, column)) return; // biztonsági ellenőrzés, hogy ne próbáljon kiásni nem létező cellát
 
-            CellStatus ClickedCellStatus = Board[row, column];
-            Cell ClickedCell = Undercover[row, column];
+            CellStatus clickedCellStatus = _board[row, column];
+            Cell clickedCell = _undercover[row, column];
 
-            if (ClickedCellStatus == CellStatus.Uncovered) return; // felfedett cellát nenm lehet ásni
-            if (ClickedCellStatus == CellStatus.Flagged) return; // zászlózott cellát sem
+            if (clickedCellStatus == CellStatus.Uncovered) return; // felfedett cellát nenm lehet ásni
+            if (clickedCellStatus == CellStatus.Flagged) return; // zászlózott cellát sem
 
-            Board[row, column] = CellStatus.Uncovered;
+            _board[row, column] = CellStatus.Uncovered;
 
-            if (ClickedCell == Cell.Empty)
+            if (clickedCell == Cell.Empty)
             {
                 DigNeighbours(row, column);
             }
@@ -55,15 +55,15 @@
 
         public void EasyMine(int row, int column)
         {
-            if (gameOver.IsGameOver()) return;
-            if (Undercover[row, column] == Cell.Empty) return;
+            if (_gameOver.IsGameOver()) return;
+            if (_undercover[row, column] == Cell.Empty) return;
 
-            int FlagCount = CalculateNeighbourFlags(row, column);
-            if (FlagCount != (int)Undercover[row, column]) return;
+            int flagCount = CalculateNeighbourFlags(row, column);
+            if (flagCount != (int)_undercover[row, column]) return;
 
             DigNeighbours(row, column);
 
-            gameOver.CheckGameOver();
+            _gameOver.CheckGameOver();
         }
 
         /// <summary>
@@ -83,7 +83,7 @@
 
                 if (!IsValid(neighbourRow, neighbourColumn)) continue;
 
-                if (Board[neighbourRow, neighbourColumn] == CellStatus.Flagged)
+                if (_board[neighbourRow, neighbourColumn] == CellStatus.Flagged)
                 {
                     flagCount++;
                 }
@@ -115,7 +115,7 @@
         /// <returns>Létezik-e az adott cella</returns>
         private bool IsValid(int row, int column)
         {
-            return GridHelper.IsValid(Board.GetLength(0), Board.GetLength(1), row, column);
+            return GridHelper.IsValid(_board.GetLength(0), _board.GetLength(1), row, column);
         }
     }
 }

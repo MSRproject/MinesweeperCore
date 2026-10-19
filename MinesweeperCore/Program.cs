@@ -8,9 +8,9 @@ namespace MinesweeperCore
         {
             Console.WriteLine("Hello, World!");
 
-            Point FirstClick = new Point(0, 0);
+            Point firstClick = new Point(0, 0);
 
-            Board board = new Board(9, 10, 12, FirstClick, 9165); // magasság x szélesség
+            Board board = new Board(9, 10, 12, firstClick, 9165); // magasság x szélesség
 
             GameOver gameOver = new GameOver(board.Status, board.Undercover);
 

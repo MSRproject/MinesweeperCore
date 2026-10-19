@@ -2,13 +2,13 @@
 {
     public class StatusCycle
     {
-        private readonly CellStatus[,] Board;
-        private readonly GameOver gameOver;
+        private readonly CellStatus[,] _board;
+        private readonly GameOver _gameOver;
         
-        public StatusCycle(CellStatus[,] board, GameOver _gameOver)
+        public StatusCycle(CellStatus[,] board, GameOver gameOver)
         {
-            Board = board;
-            gameOver = _gameOver;
+            _board = board;
+            _gameOver = gameOver;
         }
 
         /// <summary>
@@ -18,20 +18,20 @@
         /// <param name="column">Oszlop</param>
         public void Cycle(int row, int column)
         {
-            if (gameOver.IsGameOver()) return;
+            if (_gameOver.IsGameOver()) return;
 
-            switch (Board[row, column])
+            switch (_board[row, column])
             {
                 case CellStatus.Uncovered:
                     break;
                 case CellStatus.Covered:
-                    Board[row, column] = CellStatus.Flagged;
+                    _board[row, column] = CellStatus.Flagged;
                     break;
                 case CellStatus.Flagged:
-                    Board[row, column] = CellStatus.Questioned;
+                    _board[row, column] = CellStatus.Questioned;
                     break;
                 case CellStatus.Questioned:
-                    Board[row, column] = CellStatus.Covered;
+                    _board[row, column] = CellStatus.Covered;
                     break;
             }
         }

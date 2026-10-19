@@ -4,15 +4,15 @@
     {
         public enum GameOverType
         {
-            none = -1,
-            win = 0,
-            lose = 1,
+            None = -1,
+            Win = 0,
+            Lose = 1,
 
         }
 
-        private readonly CellStatus[,] Board;
-        private readonly Cell[,] Undercover;
-        private GameOverType type = GameOverType.none;
+        private readonly CellStatus[,] _board;
+        private readonly Cell[,] _undercover;
+        private GameOverType _type = GameOverType.None;
 
         /// <summary>
         /// Játék végeinek ellenőrzése
@@ -21,8 +21,8 @@
         /// <param name="undercover">Játéktábla elemei</param>
         public GameOver(CellStatus[,] board, Cell[,] undercover)
         {
-            Board = board;
-            Undercover = undercover;
+            _board = board;
+            _undercover = undercover;
         }
 
         /// <summary>
@@ -31,45 +31,45 @@
         /// <returns>nyerés/vesztés/semmi</returns>
         public GameOverType CheckGameOver()
         {
-            bool IsThereClickedMine = false;
+            bool isThereClickedMine = false;
 
-            bool IsThereCoveredNotMine = false;
+            bool isThereCoveredNotMine = false;
             
-            for (int row = 0; row < Board.GetLength(0); row++)
+            for (int row = 0; row < _board.GetLength(0); row++)
             {
-                for (int column = 0; column < Board.GetLength(1); column++)
+                for (int column = 0; column < _board.GetLength(1); column++)
                 {
-                    if (Undercover[row, column] == Cell.Mine && Board[row, column] == CellStatus.Uncovered) // olyan akna ami fel van fedve
+                    if (_undercover[row, column] == Cell.Mine && _board[row, column] == CellStatus.Uncovered) // olyan akna ami fel van fedve
                     {
-                        IsThereClickedMine = true;
+                        isThereClickedMine = true;
                     }
-                    if (Undercover[row, column] != Cell.Mine && Board[row, column] != CellStatus.Uncovered) // bármilyen fedett cella ami nem akna
+                    if (_undercover[row, column] != Cell.Mine && _board[row, column] != CellStatus.Uncovered) // bármilyen fedett cella ami nem akna
                     {
-                        IsThereCoveredNotMine = true;
+                        isThereCoveredNotMine = true;
                         
                     }
                 }
             }
             
-            if (IsThereClickedMine)
+            if (isThereClickedMine)
             {
-                type = GameOverType.lose;
-                return type;
+                _type = GameOverType.Lose;
+                return _type;
             }
 
-            if (IsThereCoveredNotMine)
+            if (isThereCoveredNotMine)
             {
-                type = GameOverType.none;
-                return type;
+                _type = GameOverType.None;
+                return _type;
             }
 
-            type = GameOverType.win;
-            return type;
+            _type = GameOverType.Win;
+            return _type;
         }
 
         public bool IsGameOver()
         {
-            return type != GameOverType.none;
+            return _type != GameOverType.None;
         }
     }
 }

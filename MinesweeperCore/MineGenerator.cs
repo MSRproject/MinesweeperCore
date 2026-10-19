@@ -4,47 +4,47 @@ namespace MinesweeperCore
 {
     internal class MineGenerator
     {
-        private readonly Cell[,] Board;
-        private readonly List<Point> FreeCells = new List<Point>();
-        private readonly List<Point> BlacklistedCells = new List<Point>();
+        private readonly Cell[,] _board;
+        private readonly List<Point> _freeCells = new List<Point>();
+        private readonly List<Point> _blacklistedCells = new List<Point>();
 
         /// <summary>
         /// Aknák ék körülötte lévő számok biztonságos generálása
         /// </summary>
         /// <param name="board">Játéktábla</param>
         /// <param name="count">Aknák száma</param>
-        /// <param name="FirstClick">Első kattintás helye</param>
-        public MineGenerator(Cell[,] board, int count, Point FirstClick, int seed)
+        /// <param name="firstClick">Első kattintás helye</param>
+        public MineGenerator(Cell[,] board, int count, Point firstClick, int seed)
         {
-            Board = board;
-            PlaceMines(count, FirstClick, seed);
+            _board = board;
+            PlaceMines(count, firstClick, seed);
         }
 
         /// <summary>
         /// Aknák lerakása
         /// </summary>
         /// <param name="count">Aknák száma</param>
-        /// <param name="FirstClick">Első kattintás pozíciója</param>
-        private void PlaceMines(int count, Point FirstClick, int seed)
+        /// <param name="firstClick">Első kattintás pozíciója</param>
+        private void PlaceMines(int count, Point firstClick, int seed)
         {
-            Random r = new Random(seed);
-            int PlacedMines = 0;
+            Random random = new Random(seed);
+            int placedMines = 0;
 
-            BlacklistCells(FirstClick); // kezdő cellák kitiltása a cellák közül ahol lehet akna
+            BlacklistCells(firstClick); // kezdő cellák kitiltása a cellák közül ahol lehet akna
             GetFreeCells();
 
-            while (PlacedMines < count && FreeCells.Count > 0)
+            while (placedMines < count && _freeCells.Count > 0)
             {
-                int RandomPos = r.Next(FreeCells.Count);
-                Point MinePos = FreeCells[RandomPos];
+                int randomPos = random.Next(_freeCells.Count);
+                Point minePos = _freeCells[randomPos];
 
-                FreeCells.RemoveAt(RandomPos);
+                _freeCells.RemoveAt(randomPos);
 
-                Board[MinePos.X, MinePos.Y] = Cell.Mine;
+                _board[minePos.X, minePos.Y] = Cell.Mine;
 
-                IncreaseNeighbours(MinePos.X, MinePos.Y);
+                IncreaseNeighbours(minePos.X, minePos.Y);
 
-                PlacedMines++;
+                placedMines++;
             }
 
         }
@@ -70,26 +70,26 @@ namespace MinesweeperCore
         private void SafeIncrease(int row, int column)
         {
             if (!IsValid(row, column)) return;
-            if (Board[row, column] == Cell.Mine) return;
+            if (_board[row, column] == Cell.Mine) return;
 
-            Board[row, column] += 1;
+            _board[row, column] += 1;
         }
 
         /// <summary>
         /// Cellák megjelölése ahol nem lehet akna, hogy az első kattintás biztonságos legyen.
         /// </summary>
-        /// <param name="FirstClick">Kezdeti kattintás poziciója</param>
-        private void BlacklistCells(Point FirstClick)
+        /// <param name="firstClick">Kezdeti kattintás poziciója</param>
+        private void BlacklistCells(Point firstClick)
         {
-            int row = FirstClick.X;
-            int column = FirstClick.Y;
+            int row = firstClick.X;
+            int column = firstClick.Y;
 
-            BlacklistedCells.Add(FirstClick);
+            _blacklistedCells.Add(firstClick);
             for (int i = 0; i < GridHelper.NeighbourCount; i++)
             {
                 int neighbourRow = row + GridHelper.RowOffsets[i];
                 int neighbourColumn = column + GridHelper.ColumnOffsets[i];
-                BlacklistedCells.Add(new Point(neighbourRow, neighbourColumn));
+                _blacklistedCells.Add(new Point(neighbourRow, neighbourColumn));
             }
         }
 
@@ -98,11 +98,11 @@ namespace MinesweeperCore
         /// </summary>
         private void GetFreeCells()
         {
-            for (int row = 0; row < Board.GetLength(0); row++)
+            for (int row = 0; row < _board.GetLength(0); row++)
             {
-                for (int column = 0; column < Board.GetLength(1); column++)
+                for (int column = 0; column < _board.GetLength(1); column++)
                 {
-                    if (!BlacklistedCells.Contains(new Point(row, column))) FreeCells.Add(new Point(row, column));
+                    if (!_blacklistedCells.Contains(new Point(row, column))) _freeCells.Add(new Point(row, column));
                 }
             }
         }
@@ -115,7 +115,7 @@ namespace MinesweeperCore
         /// <returns>Létezik-e az adott cella</returns>
         private bool IsValid(int row, int column)
         {
-            return GridHelper.IsValid(Board.GetLength(0), Board.GetLength(1), row, column);
+            return GridHelper.IsValid(_board.GetLength(0), _board.GetLength(1), row, column);
         }
     }
 }
