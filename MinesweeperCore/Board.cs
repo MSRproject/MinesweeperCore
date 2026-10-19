@@ -43,12 +43,32 @@ namespace MinesweeperCore
         // magasság x szélesség
         private int Height;
         private int Width;
-        private int MineCount;
+        public int MineCount;
         public Point FirstClick;
         public int? Seed;
 
         public CellStatus[,] Status;
         public Cell[,] Undercover;
+
+        public int FlagCount
+        {
+            get
+            {
+                int count = 0;
+                for (int row = 0; row < Height; row++)
+                {
+                    for (int column = 0; column < Width; column++)
+                    {
+                        if (Status[row, column] == CellStatus.Flagged)
+                        {
+                            count++;
+                        }
+                    }
+                }
+                return count;
+            }
+        }
+        public int RemainingFlags => MineCount - FlagCount;
 
         /// <summary>
         /// Tábla létrehozás

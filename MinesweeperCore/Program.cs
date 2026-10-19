@@ -55,6 +55,7 @@ namespace MinesweeperCore
             }
 
             Console.WriteLine("\nA tábla seedje: " + board.Seed);
+            Console.WriteLine("Zászlózott mezők száma: " + board.MineCount + " / " +board.FlagCount + " Még " + board.RemainingFlags + " zászló van hátra.");
 
             Console.ReadKey();
         }
