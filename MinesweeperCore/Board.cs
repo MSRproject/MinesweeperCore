@@ -38,17 +38,17 @@ namespace MinesweeperCore
     /// <summary>
     /// Játéktábla
     /// </summary>
-    internal class Board
+    public class Board
     {
         // magasság x szélesség
-        private int Height;
-        private int Width;
-        public int MineCount;
-        public Point FirstClick;
-        public int? Seed;
+        private readonly int Height;
+        private readonly int Width;
+        public int MineCount { get; private set; }
+        public Point FirstClick { get; private set; }
+        public int? Seed { get; private set; }
 
-        public CellStatus[,] Status;
-        public Cell[,] Undercover;
+        public CellStatus[,] Status { get; private set; }
+        public Cell[,] Undercover { get; private set; }
 
         public int FlagCount
         {
@@ -92,7 +92,7 @@ namespace MinesweeperCore
         /// <summary>
         /// A tábla feltöltéése letakart üres cellákkal
         /// </summary>
-        void InitializeBoard()
+        private void InitializeBoard()
         {
             Status = new CellStatus[Height, Width];
             Undercover = new Cell[Height, Width];
@@ -109,16 +109,16 @@ namespace MinesweeperCore
         /// <summary>
         /// // aknák és a számok generáltatása
         /// </summary>
-        void PlaceMines()
+        private void PlaceMines()
         {
-            MineGenerator mineGenerator = new MineGenerator(Undercover, MineCount, FirstClick, GetValidSeed(Seed));
+            new MineGenerator(Undercover, MineCount, FirstClick, GetValidSeed(Seed));
         }
         /// <summary>
         /// Ha nincs seed megadva akkor random legyen.
         /// </summary>
         /// <param name="seed">előre megadott seed vagy null</param>
         /// <returns>érvényes seed ami nem null</returns>
-        int GetValidSeed(int? seed)
+        private int GetValidSeed(int? seed)
         {
             int validSeed = Seed == null ? DateTime.Now.Millisecond : (int)seed;
             Seed = validSeed;

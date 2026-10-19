@@ -4,10 +4,10 @@ using System.Text;
 
 namespace MinesweeperCore
 {
-    internal class StatusCycle
+    public class StatusCycle
     {
-        private CellStatus[,] Board;
-        private GameOver gameOver;
+        private readonly CellStatus[,] Board;
+        private readonly GameOver gameOver;
         
         public StatusCycle(CellStatus[,] board, GameOver _gameOver)
         {

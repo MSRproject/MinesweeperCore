@@ -6,7 +6,7 @@ using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace MinesweeperCore
 {
-    internal class GameOver
+    public class GameOver
     {
         public enum GameOverType
         {
@@ -16,9 +16,9 @@ namespace MinesweeperCore
 
         }
 
-        CellStatus[,] Board;
-        Cell[,] Undercover;
-        GameOverType type = GameOverType.none;
+        private readonly CellStatus[,] Board;
+        private readonly Cell[,] Undercover;
+        private GameOverType type = GameOverType.none;
 
         /// <summary>
         /// Játék végeinek ellenőrzése

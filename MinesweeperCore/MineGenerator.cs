@@ -7,9 +7,9 @@ namespace MinesweeperCore
 {
     internal class MineGenerator
     {
-        private Cell[,] Board;
-        private List<Point> FreeCells = new List<Point>();
-        private List<Point> BlacklistedCells = new List<Point>();
+        private readonly Cell[,] Board;
+        private readonly List<Point> FreeCells = new List<Point>();
+        private readonly List<Point> BlacklistedCells = new List<Point>();
 
         /// <summary>
         /// Aknák ék körülötte lévő számok biztonságos generálása

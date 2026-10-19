@@ -7,11 +7,11 @@ using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace MinesweeperCore
 {
-    internal class Dig
+    public class Dig
     {
-        CellStatus[,] Board;
-        Cell[,] Undercover;
-        GameOver gameOver;
+        private readonly CellStatus[,] Board;
+        private readonly Cell[,] Undercover;
+        private readonly GameOver gameOver;
 
         /// <summary>
         /// Cella kiásó rendszer
