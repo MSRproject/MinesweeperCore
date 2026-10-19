@@ -1,7 +1,13 @@
 ﻿namespace MinesweeperCore
 {
+    /// <summary>
+    /// A játék végetérését figyeli, a nyerést és vesztést
+    /// </summary>
     public class GameOver
     {
+        /// <summary>
+        /// A játék vége lehetőségei, ide tartozik még az is, hogy nincs vége
+        /// </summary>
         public enum GameOverType
         {
             None = -1,
@@ -67,6 +73,10 @@
             return _type;
         }
 
+        /// <summary>
+        /// Megnézi vége van-e a játéknak
+        /// </summary>
+        /// <returns>Vége van-e? Igen / Nem</returns>
         public bool IsGameOver()
         {
             return _type != GameOverType.None;

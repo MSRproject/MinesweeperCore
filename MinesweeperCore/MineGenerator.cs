@@ -2,6 +2,9 @@
 
 namespace MinesweeperCore
 {
+    /// <summary>
+    /// Aknék generálása
+    /// </summary>
     internal class MineGenerator
     {
         private readonly Cell[,] _board;
@@ -14,6 +17,7 @@ namespace MinesweeperCore
         /// <param name="board">Játéktábla</param>
         /// <param name="count">Aknák száma</param>
         /// <param name="firstClick">Első kattintás helye</param>
+        /// <param name="seed">Randomgenerátor kiindulási értéke</param>
         public MineGenerator(Cell[,] board, int count, Point firstClick, int seed)
         {
             _board = board;
@@ -25,6 +29,7 @@ namespace MinesweeperCore
         /// </summary>
         /// <param name="count">Aknák száma</param>
         /// <param name="firstClick">Első kattintás pozíciója</param>
+        /// <param name="seed">Randomgenerátor kiindulási értéke</param>
         private void PlaceMines(int count, Point firstClick, int seed)
         {
             Random random = new Random(seed);

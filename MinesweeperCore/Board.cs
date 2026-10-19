@@ -39,13 +39,35 @@ namespace MinesweeperCore
         // magasság x szélesség
         private readonly int _height;
         private readonly int _width;
+        
+        /// <summary>
+        /// Aknák száma a táblán
+        /// </summary>
         public int MineCount { get; private set; }
+        
+        /// <summary>
+        /// Első kattintás helye a táblára, hogy ott ne lehessen akna
+        /// </summary>
         public Point FirstClick { get; private set; }
+        
+        /// <summary>
+        /// A randomgenerátor seedje
+        /// </summary>
         public int? Seed { get; private set; }
 
+        /// <summary>
+        /// A cellák megjelenítési álapota, hogy lehet-e látni, hogy mi van alatta és ha nem akkor milyen fedés van ott. Felső réteg.
+        /// </summary>
         public CellStatus[,] Status { get; private set; }
+        
+        /// <summary>
+        /// A letakart cellák amiket a játékos fog látni ha felfed egy cellát. Ezek vannak a fedések alatt. Alsó réteg.
+        /// </summary>
         public Cell[,] Undercover { get; private set; }
 
+        /// <summary>
+        /// Zászlók száma a pályán
+        /// </summary>
         public int FlagCount
         {
             get
@@ -64,6 +86,10 @@ namespace MinesweeperCore
                 return count;
             }
         }
+
+        /// <summary>
+        /// Aknák száma - lerakott zászlók
+        /// </summary>
         public int RemainingFlags => MineCount - FlagCount;
 
         /// <summary>
@@ -73,6 +99,7 @@ namespace MinesweeperCore
         /// <param name="width">Szélesség</param>
         /// <param name="mines">Aknák száma</param>
         /// <param name="firstClick">Első kattintás pozíciója</param>
+        /// <param name="seed">Randomgenerátor kiindulási értéke</param>
         public Board(int height, int width, int mines, Point firstClick, int? seed = null)
         {
             _height = height;
@@ -86,7 +113,7 @@ namespace MinesweeperCore
         }
 
         /// <summary>
-        /// A tábla feltöltéése letakart üres cellákkal
+        /// A tábla feltöltése letakart üres cellákkal
         /// </summary>
         private void InitializeBoard()
         {
@@ -103,7 +130,7 @@ namespace MinesweeperCore
             }
         }
         /// <summary>
-        /// // aknák és a számok generáltatása
+        /// aknák és a számok generáltatása
         /// </summary>
         private void PlaceMines()
         {

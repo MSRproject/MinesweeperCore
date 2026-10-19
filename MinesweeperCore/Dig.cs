@@ -1,5 +1,8 @@
 ﻿namespace MinesweeperCore
 {
+    /// <summary>
+    /// Mezők felfedését, kiásását kezelő osztály
+    /// </summary>
     public class Dig
     {
         private readonly CellStatus[,] _board;
@@ -11,6 +14,7 @@
         /// </summary>
         /// <param name="board">Játéktábla cellák státusza (cover, uncovered, stb...)</param>
         /// <param name="undercover">Játéktábla számok és aknák</param>
+        /// <param name="gameOver">Játék végét ellenőrző osztály</param>
         public Dig(CellStatus[,] board, Cell[,] undercover, GameOver gameOver)
         {
             _board = board;
@@ -34,7 +38,7 @@
         /// Rekurzív mezők felfedése ahol a nyerés ellenőrzése nem fut le feleslegesen sokszor
         /// </summary>
         /// <param name="row">Sor</param>
-        /// <param name="column">Oszlp</param>
+        /// <param name="column">Oszlop</param>
         private void DigRecursive(int row, int column)
         {
             if (!IsValid(row, column)) return; // biztonsági ellenőrzés, hogy ne próbáljon kiásni nem létező cellát
@@ -42,7 +46,7 @@
             CellStatus clickedCellStatus = _board[row, column];
             Cell clickedCell = _undercover[row, column];
 
-            if (clickedCellStatus == CellStatus.Uncovered) return; // felfedett cellát nenm lehet ásni
+            if (clickedCellStatus == CellStatus.Uncovered) return; // felfedett cellát nem lehet ásni
             if (clickedCellStatus == CellStatus.Flagged) return; // zászlózott cellát sem
 
             _board[row, column] = CellStatus.Uncovered;
@@ -53,6 +57,12 @@
             }
         }
 
+        /// <summary>
+        /// Az EasyMine felel azért ha a játékos (UI-tól fog függeni) duplán klikkel egy cellára,
+        /// akkor ha megvan körülötte a megfelelő számú záászló a környező területeket kiássa
+        /// </summary>
+        /// <param name="row">Sor</param>
+        /// <param name="column">Oszlop</param>
         public void EasyMine(int row, int column)
         {
             if (_gameOver.IsGameOver()) return;
@@ -95,8 +105,8 @@
         /// <summary>
         /// Környező nem zászlózott területek kiásása
         /// </summary>
-        /// <param name="row"></param>
-        /// <param name="column"></param>
+        /// <param name="row">Sor</param>
+        /// <param name="column">Oszlop</param>
         private void DigNeighbours(int row, int column)
         {
             for (int i = 0; i < GridHelper.NeighbourCount; i++)
