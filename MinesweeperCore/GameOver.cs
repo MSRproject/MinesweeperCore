@@ -3,22 +3,11 @@
     /// <summary>
     /// A játék végetérését figyeli, a nyerést és vesztést
     /// </summary>
-    public class GameOver
+    internal class GameOver
     {
-        /// <summary>
-        /// A játék vége lehetőségei, ide tartozik még az is, hogy nincs vége
-        /// </summary>
-        public enum GameOverType
-        {
-            None = -1,
-            Win = 0,
-            Lose = 1,
-
-        }
-
         private readonly CellStatus[,] _board;
         private readonly Cell[,] _undercover;
-        private GameOverType _type = GameOverType.None;
+        private GameStatus _result = GameStatus.None;
 
         /// <summary>
         /// Játék végeinek ellenőrzése
@@ -35,12 +24,11 @@
         /// Ellenőrzi hogy van-e nyerés vagy vesztés elérve
         /// </summary>
         /// <returns>nyerés/vesztés/semmi</returns>
-        public GameOverType CheckGameOver()
+        public GameStatus CheckGameOver()
         {
             bool isThereClickedMine = false;
-
             bool isThereCoveredNotMine = false;
-            
+
             for (int row = 0; row < _board.GetLength(0); row++)
             {
                 for (int column = 0; column < _board.GetLength(1); column++)
@@ -52,25 +40,24 @@
                     if (_undercover[row, column] != Cell.Mine && _board[row, column] != CellStatus.Uncovered) // bármilyen fedett cella ami nem akna
                     {
                         isThereCoveredNotMine = true;
-                        
                     }
                 }
             }
-            
+
             if (isThereClickedMine)
             {
-                _type = GameOverType.Lose;
-                return _type;
+                _result = GameStatus.Lose;
+                return _result;
             }
 
             if (isThereCoveredNotMine)
             {
-                _type = GameOverType.None;
-                return _type;
+                _result = GameStatus.None;
+                return _result;
             }
 
-            _type = GameOverType.Win;
-            return _type;
+            _result = GameStatus.Win;
+            return _result;
         }
 
         /// <summary>
@@ -79,7 +66,7 @@
         /// <returns>Vége van-e? Igen / Nem</returns>
         public bool IsGameOver()
         {
-            return _type != GameOverType.None;
+            return _result != GameStatus.None;
         }
     }
 }
