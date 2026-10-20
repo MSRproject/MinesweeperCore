@@ -1,6 +1,4 @@
-﻿using System.Drawing;
-
-namespace MinesweeperCore
+﻿namespace MinesweeperCore
 {
     internal class Program
     {
@@ -8,44 +6,35 @@ namespace MinesweeperCore
         {
             Console.WriteLine("Hello, World!");
 
-            Point firstClick = new Point(0, 0);
+            Game game = new Game(9, 10, 12, 9165); // magasság x szélesség
 
-            Board board = new Board(9, 10, 12); // magasság x szélesség
-            board.PlaceMines(firstClick, 9165);
+            game.Dig(1, 1);
 
-            GameOver gameOver = new GameOver(board.Status, board.Undercover);
+            game.Cycle(3, 2);
 
-            Dig dig = new Dig(board.Status, board.Undercover, gameOver);
-
-            dig.DigCell(1, 1);
-
-            StatusCycle statusCycle = new StatusCycle(board.Status, gameOver);
-
-            statusCycle.Cycle(3, 2);
-
-            dig.EasyMine(2, 2);
+            game.EasyMine(2, 2);
 
             Console.WriteLine("==== A letakart tábla =====");
-            for (int i = 0; i < board.Undercover.GetLength(0); i++)
+            for (int row = 0; row < game.Height; row++)
             {
-                for (int j = 0; j < board.Undercover.GetLength(1); j++)
+                for (int column = 0; column < game.Width; column++)
                 {
-                    Console.Write((int)board.Undercover[i, j] == -1 ? "%" : (int)board.Undercover[i, j]);
+                    Console.Write((int)game.GetCell(row, column) == -1 ? "%" : (int)game.GetCell(row, column));
                 }
                 Console.WriteLine();
             }
 
             Console.WriteLine("\n==== A megjelenített tábla =====");
-            for (int i = 0; i < board.Undercover.GetLength(0); i++)
+            for (int row = 0; row < game.Height; row++)
             {
-                for (int j = 0; j < board.Undercover.GetLength(1); j++)
+                for (int column = 0; column < game.Width; column++)
                 {
-                    switch (board.Status[i,j])
+                    switch (game.Status[row, column])
                     {
                         case CellStatus.Covered:
                             Console.Write("█"); break;
                         case CellStatus.Uncovered:
-                            Console.Write((int)board.Undercover[i, j] == -1 ? "%" : (int)board.Undercover[i, j]); break;
+                            Console.Write((int)game.GetCell(row, column) == -1 ? "%" : (int)game.GetCell(row, column)); break;
                         case CellStatus.Questioned:
                             Console.Write("?"); break;
                         case CellStatus.Flagged:
@@ -55,8 +44,8 @@ namespace MinesweeperCore
                 Console.WriteLine();
             }
 
-            Console.WriteLine("\nA tábla seedje: " + board.Seed);
-            Console.WriteLine("Zászlózott mezők száma: " + board.MineCount + " / " +board.FlagCount + " Még " + board.RemainingFlags + " zászló van hátra.");
+            Console.WriteLine("\nA tábla seedje: " + game.Seed);
+            Console.WriteLine("Zászlózott mezők száma: " + game.MineCount + " / " + game.FlagCount + " Még " + game.RemainingFlags + " zászló van hátra.");
 
             Console.ReadKey();
         }

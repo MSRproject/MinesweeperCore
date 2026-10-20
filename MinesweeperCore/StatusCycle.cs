@@ -3,7 +3,7 @@
     /// <summary>
     /// A fedéseken történő akciók kezelése. Zászlózás és kérdőjelek forgatása.
     /// </summary>
-    public class StatusCycle
+    internal class StatusCycle
     {
         private readonly CellStatus[,] _board;
         private readonly GameOver _gameOver;
