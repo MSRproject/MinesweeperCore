@@ -1,6 +1,4 @@
-﻿using System.Drawing;
-
-namespace MinesweeperCore
+﻿namespace MinesweeperCore
 {
     internal class Program
     {
