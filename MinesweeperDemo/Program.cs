@@ -10,7 +10,8 @@ namespace MinesweeperCore
 
             Point firstClick = new Point(0, 0);
 
-            Board board = new Board(9, 10, 12, firstClick, 9165); // magasság x szélesség
+            Board board = new Board(9, 10, 12); // magasság x szélesség
+            board.PlaceMines(firstClick, 9165);
 
             GameOver gameOver = new GameOver(board.Status, board.Undercover);
 

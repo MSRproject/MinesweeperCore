@@ -46,11 +46,6 @@ namespace MinesweeperCore
         public int MineCount { get; private set; }
         
         /// <summary>
-        /// Első kattintás helye a táblára, hogy ott ne lehessen akna
-        /// </summary>
-        public Point FirstClick { get; private set; }
-        
-        /// <summary>
         /// A randomgenerátor seedje
         /// </summary>
         public int? Seed { get; private set; }
@@ -98,18 +93,13 @@ namespace MinesweeperCore
         /// <param name="height">Magasság</param>
         /// <param name="width">Szélesség</param>
         /// <param name="mines">Aknák száma</param>
-        /// <param name="firstClick">Első kattintás pozíciója</param>
-        /// <param name="seed">Randomgenerátor kiindulási értéke</param>
-        public Board(int height, int width, int mines, Point firstClick, int? seed = null)
+        public Board(int height, int width, int mines)
         {
             _height = height;
             _width = width;
             MineCount = mines;
-            FirstClick = firstClick;
-            Seed = seed;
 
             InitializeBoard();
-            PlaceMines();
         }
 
         /// <summary>
@@ -129,13 +119,16 @@ namespace MinesweeperCore
                 }
             }
         }
+
         /// <summary>
         /// aknák és a számok generáltatása
         /// </summary>
-        private void PlaceMines()
+        public void PlaceMines(Point firstClick, int? seed)
         {
-            new MineGenerator(Undercover, MineCount, FirstClick, GetValidSeed(Seed));
+            Seed = seed;
+            new MineGenerator(Undercover, MineCount, firstClick, GetValidSeed(seed));
         }
+
         /// <summary>
         /// Ha nincs seed megadva akkor random legyen.
         /// </summary>
