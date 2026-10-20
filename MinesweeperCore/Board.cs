@@ -34,7 +34,7 @@ namespace MinesweeperCore
     /// <summary>
     /// Játéktábla
     /// </summary>
-    public class Board
+    internal class Board
     {
         // magasság x szélesség
         private readonly int _height;

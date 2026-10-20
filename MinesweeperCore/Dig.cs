@@ -3,7 +3,7 @@
     /// <summary>
     /// Mezők felfedését, kiásását kezelő osztály
     /// </summary>
-    public class Dig
+    internal class Dig
     {
         private readonly CellStatus[,] _board;
         private readonly Cell[,] _undercover;
