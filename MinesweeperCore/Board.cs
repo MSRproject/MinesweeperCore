@@ -88,7 +88,7 @@ namespace MinesweeperCore
         public int RemainingFlags => MineCount - FlagCount;
 
         /// <summary>
-        /// Tábla létrehozás
+        /// Tábla létrehozás, külsőleg elérhető
         /// </summary>
         /// <param name="height">Magasság</param>
         /// <param name="width">Szélesség</param>
@@ -100,6 +100,25 @@ namespace MinesweeperCore
             MineCount = mines;
 
             InitializeBoard();
+        }
+
+        /// <summary>
+        /// Tábla betöltése JSON-ból
+        /// </summary>
+        /// <param name="height">Magasság</param>
+        /// <param name="width">Szélesség</param>
+        /// <param name="mines">Aknák száma</param>
+        /// <param name="seed">A randomgenerátor seedje</param>
+        /// <param name="status">A látható réteg a mentésből</param>
+        /// <param name="undercover">A letakart réteg a mentésből</param>
+        internal Board(int height, int width, int mines, int? seed, CellStatus[,] status, Cell[,] undercover)
+        {
+            _height = height;
+            _width = width;
+            MineCount = mines;
+            Seed = seed;
+            Status = status;
+            Undercover = undercover;
         }
 
         /// <summary>

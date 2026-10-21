@@ -14,27 +14,34 @@
 
             game.EasyMine(1, 4);
 
+            string savePath = Path.Combine(AppContext.BaseDirectory, "saves", "save1.json");
+
+            game.Save(savePath);
+            Console.WriteLine("Mentés kiírva: " + savePath);
+
+            Game loaded = Game.Load(savePath);
+
             Console.WriteLine("==== A letakart tábla =====");
-            for (int row = 0; row < game.Height; row++)
+            for (int row = 0; row < loaded.Height; row++)
             {
-                for (int column = 0; column < game.Width; column++)
+                for (int column = 0; column < loaded.Width; column++)
                 {
-                    Console.Write((int)game.GetCell(row, column) == -1 ? "%" : (int)game.GetCell(row, column));
+                    Console.Write((int)loaded.GetCell(row, column) == -1 ? "%" : (int)loaded.GetCell(row, column));
                 }
                 Console.WriteLine();
             }
 
             Console.WriteLine("\n==== A megjelenített tábla =====");
-            for (int row = 0; row < game.Height; row++)
+            for (int row = 0; row < loaded.Height; row++)
             {
-                for (int column = 0; column < game.Width; column++)
+                for (int column = 0; column < loaded.Width; column++)
                 {
-                    switch (game.Status[row, column])
+                    switch (loaded.Status[row, column])
                     {
                         case CellStatus.Covered:
                             Console.Write("█"); break;
                         case CellStatus.Uncovered:
-                            Console.Write((int)game.GetCell(row, column) == -1 ? "%" : (int)game.GetCell(row, column)); break;
+                            Console.Write((int)loaded.GetCell(row, column) == -1 ? "%" : (int)loaded.GetCell(row, column)); break;
                         case CellStatus.Questioned:
                             Console.Write("?"); break;
                         case CellStatus.Flagged:
@@ -44,8 +51,8 @@
                 Console.WriteLine();
             }
 
-            Console.WriteLine("\nA tábla seedje: " + game.Seed);
-            Console.WriteLine("Zászlózott mezők száma: " + game.MineCount + " / " + game.FlagCount + " Még " + game.RemainingFlags + " zászló van hátra.");
+            Console.WriteLine("\nA tábla seedje: " + loaded.Seed);
+            Console.WriteLine("Zászlózott mezők száma: " + loaded.MineCount + " / " + loaded.FlagCount + " Még " + loaded.RemainingFlags + " zászló van hátra.");
 
             Console.ReadKey();
         }

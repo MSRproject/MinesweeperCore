@@ -116,5 +116,53 @@ namespace MinesweeperCore
         {
             return _board.Undercover[row, column];
         }
+
+        /// <summary>
+        /// A játékállapot mentése fileba
+        /// </summary>
+        /// <param name="path">A betöltendő file helye</param>
+        public void Save(string path)
+        {
+            SaveGameData data = new()
+            {
+                Height = Height,
+                Width = Width,
+                Mines = MineCount,
+                Seed = _board.Seed,
+                MinesGenerated = _minesGenerated,
+                Status = JsonArray.From(_board.Status),
+                Undercover = JsonArray.From(_board.Undercover)
+            };
+
+            new SaveManager(path).Save(data);
+        }
+
+        /// <summary>
+        /// A játékállapot betöltése fileból
+        /// </summary>
+        /// <param name="path">A betöltendő file helye</param>
+        /// <returns>Az elmentett játék visszatöltött adatai</returns>
+        public static Game Load(string path)
+        {
+            SaveGameData data = new SaveManager(path).Load();
+            return new Game(data);
+        }
+
+        /// <summary>
+        /// Játék visszaállítása a mentésből
+        /// </summary>
+        /// <param name="data">A mentett adatok</param>
+        private Game(SaveGameData data)
+        {
+            Height = data.Height;
+            Width = data.Width;
+            _seed = data.Seed;
+            _minesGenerated = data.MinesGenerated;
+
+            _board = new Board(data.Height, data.Width, data.Mines, data.Seed, JsonArray.ToStatus(data.Status), JsonArray.ToCells(data.Undercover));
+            _gameOver = new GameOver(_board.Status, _board.Undercover);
+            _dig = new Dig(_board.Status, _board.Undercover, _gameOver);
+            _statusCycle = new StatusCycle(_board.Status, _gameOver);
+        }
     }
 }
