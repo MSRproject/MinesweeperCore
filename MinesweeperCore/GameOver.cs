@@ -67,7 +67,6 @@
         public bool IsGameOver()
         {
             return _result != Game.GameStatus.None;
-            return _result != Game.GameStatus.None;
         }
     }
 }
