@@ -125,7 +125,6 @@ namespace MinesweeperCore
         /// </summary>
         public void PlaceMines(Point firstClick, int? seed)
         {
-            Seed = seed;
             new MineGenerator(Undercover, MineCount, firstClick, GetValidSeed(seed));
         }
 
@@ -136,7 +135,7 @@ namespace MinesweeperCore
         /// <returns>érvényes seed ami nem null</returns>
         private int GetValidSeed(int? seed)
         {
-            int validSeed = Seed == null ? DateTime.Now.Millisecond : (int)seed;
+            int validSeed = seed == null ? Random.Shared.Next() : (int)seed;
             Seed = validSeed;
             return validSeed;
         }
