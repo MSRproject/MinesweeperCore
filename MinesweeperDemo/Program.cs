@@ -6,13 +6,13 @@
         {
             Console.WriteLine("Hello, World!");
 
-            Game game = new Game(9, 10, 12, 9165); // magasság x szélesség
+            Game game = new Game(9, 10, 12, 9156); // magasság x szélesség
 
             game.Dig(1, 1);
 
-            game.Cycle(3, 2);
+            game.Cycle(0, 3);
 
-            game.EasyMine(2, 2);
+            game.EasyMine(1, 4);
 
             Console.WriteLine("==== A letakart tábla =====");
             for (int row = 0; row < game.Height; row++)
