@@ -66,6 +66,7 @@
         public void EasyMine(int row, int column)
         {
             if (_gameOver.IsGameOver()) return;
+            if (_board[row, column] != CellStatus.Uncovered) return;
             if (_undercover[row, column] == Cell.Empty) return;
 
             int flagCount = CalculateNeighbourFlags(row, column);

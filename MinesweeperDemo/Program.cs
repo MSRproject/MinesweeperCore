@@ -13,7 +13,7 @@
 
             game.Cycle(0, 3);
 
-            game.EasyMine(1, 4);
+            game.EasyMine(1, 3);
 
             string savePath = Path.Combine(AppContext.BaseDirectory, "saves", "save1.json");
 
