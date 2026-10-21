@@ -7,7 +7,7 @@
     {
         private readonly CellStatus[,] _board;
         private readonly Cell[,] _undercover;
-        private GameStatus _result = GameStatus.None;
+        private Game.GameStatus _result = Game.GameStatus.None;
 
         /// <summary>
         /// Játék végeinek ellenőrzése
@@ -24,7 +24,7 @@
         /// Ellenőrzi hogy van-e nyerés vagy vesztés elérve
         /// </summary>
         /// <returns>nyerés/vesztés/semmi</returns>
-        public GameStatus CheckGameOver()
+        public Game.GameStatus CheckGameOver()
         {
             bool isThereClickedMine = false;
             bool isThereCoveredNotMine = false;
@@ -46,17 +46,17 @@
 
             if (isThereClickedMine)
             {
-                _result = GameStatus.Lose;
+                _result = Game.GameStatus.Lose;
                 return _result;
             }
 
             if (isThereCoveredNotMine)
             {
-                _result = GameStatus.None;
+                _result = Game.GameStatus.None;
                 return _result;
             }
 
-            _result = GameStatus.Win;
+            _result = Game.GameStatus.Win;
             return _result;
         }
 
@@ -66,7 +66,8 @@
         /// <returns>Vége van-e? Igen / Nem</returns>
         public bool IsGameOver()
         {
-            return _result != GameStatus.None;
+            return _result != Game.GameStatus.None;
+            return _result != Game.GameStatus.None;
         }
     }
 }
