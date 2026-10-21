@@ -51,7 +51,7 @@ namespace MinesweeperCore
         public int? Seed { get; private set; }
 
         /// <summary>
-        /// A cellák megjelenítési álapota, hogy lehet-e látni, hogy mi van alatta és ha nem akkor milyen fedés van ott. Felső réteg.
+        /// A cellák megjelenítési állapota, hogy lehet-e látni, hogy mi van alatta és ha nem akkor milyen fedés van ott. Felső réteg.
         /// </summary>
         public CellStatus[,] Status { get; private set; }
         

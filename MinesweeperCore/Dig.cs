@@ -23,7 +23,7 @@
         }
 
         /// <summary>
-        /// Adott mező kiásása és a körnező terület automatikus felfedése, ha van
+        /// Adott mező kiásása és a környező terület automatikus felfedése, ha van
         /// </summary>
         /// <param name="row">Sor</param>
         /// <param name="column">Oszlop</param>
@@ -59,7 +59,7 @@
 
         /// <summary>
         /// Az EasyMine felel azért ha a játékos (UI-tól fog függeni) duplán klikkel egy cellára,
-        /// akkor ha megvan körülötte a megfelelő számú záászló a környező területeket kiássa
+        /// akkor ha megvan körülötte a megfelelő számú zászló a környező területeket kiássa
         /// </summary>
         /// <param name="row">Sor</param>
         /// <param name="column">Oszlop</param>

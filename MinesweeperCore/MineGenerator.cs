@@ -3,7 +3,7 @@
 namespace MinesweeperCore
 {
     /// <summary>
-    /// Aknék generálása
+    /// Aknák generálása
     /// </summary>
     internal class MineGenerator
     {
@@ -83,7 +83,7 @@ namespace MinesweeperCore
         /// <summary>
         /// Cellák megjelölése ahol nem lehet akna, hogy az első kattintás biztonságos legyen.
         /// </summary>
-        /// <param name="firstClick">Kezdeti kattintás poziciója</param>
+        /// <param name="firstClick">Kezdeti kattintás pozíciója</param>
         private void BlacklistCells(Point firstClick)
         {
             int row = firstClick.X;

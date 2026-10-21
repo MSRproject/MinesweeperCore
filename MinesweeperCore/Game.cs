@@ -3,7 +3,7 @@ using System.Drawing;
 namespace MinesweeperCore
 {
     /// <summary>
-    /// Csak ez az oszály látszik kívülről. Ez a Játék magja.
+    /// Csak ez az osztály látszik kívülről. Ez a Játék magja.
     /// </summary>
     public class Game
     {
@@ -107,7 +107,7 @@ namespace MinesweeperCore
         }
 
         /// <summary>
-        /// Egy ező állapotának lekérdezése, hogy mi van a takarás alatt
+        /// Egy mező állapotának lekérdezése, hogy mi van a takarás alatt
         /// </summary>
         /// <param name="row">Sor</param>
         /// <param name="column">Oszlop</param>
