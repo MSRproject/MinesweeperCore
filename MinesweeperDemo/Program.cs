@@ -6,7 +6,8 @@
         {
             Console.WriteLine("Hello, World!");
 
-            Game game = new Game(9, 10, 12, 9156); // magasság x szélesség
+            DifficultySettings settings = PredefinedDifficulty.Get(Difficulty.Beginner);
+            Game game = new Game(settings.Height, settings.Width, settings.Mines, 9156);
 
             game.Dig(1, 1);
 
