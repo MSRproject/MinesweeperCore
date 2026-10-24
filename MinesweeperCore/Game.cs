@@ -58,6 +58,7 @@ namespace MinesweeperCore
         public int MineCount => _board.MineCount;
         public int FlagCount => _board.FlagCount;
         public int RemainingFlags => _board.RemainingFlags;
+        public bool IsAllCellsAreHidden => BoardChecker.AllCellsAreHidden(Status);
         public int? Seed => _board.Seed;
 
         /// <summary>
