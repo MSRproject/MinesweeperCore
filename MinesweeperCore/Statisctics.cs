@@ -24,6 +24,15 @@
         }
 
         /// <summary>
+        /// Egy pálya statisztikájának törlése.
+        /// </summary>
+        /// <param name="id">A pálya azonosítója</param>
+        public static void Delete(string id)
+        {
+            _statistics.Remove(id);
+        }
+
+        /// <summary>
         /// Statisztikák mentése fájlba
         /// </summary>
         /// <param name="path">Mentés elérési útja</param>
