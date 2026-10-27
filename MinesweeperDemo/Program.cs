@@ -6,6 +6,9 @@
         {
             Console.WriteLine("Hello, World!");
 
+            string statisticsPath = Path.Combine(AppContext.BaseDirectory, "saves", "statistics.json");
+            Game.LoadStatistics(statisticsPath);
+
             DifficultySettings settings = PredefinedDifficulty.Get(Difficulty.Beginner);
             Game game = new Game(settings.Height, settings.Width, settings.Mines, 9156);
 
@@ -54,6 +57,8 @@
 
             Console.WriteLine("\nA tábla seedje: " + loaded.Seed);
             Console.WriteLine("Zászlózott mezők száma: " + loaded.MineCount + " / " + loaded.FlagCount + " Még " + loaded.RemainingFlags + " zászló van hátra.");
+
+            game.SaveStatistics(statisticsPath);
 
             Console.ReadKey();
         }

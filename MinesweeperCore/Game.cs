@@ -13,9 +13,11 @@ namespace MinesweeperCore
         private readonly StatusCycle _statusCycle;
         private readonly int? _seed;
         private bool _minesGenerated;
+        private bool _statsRecorded;
 
         public int Height { get; }
         public int Width { get; }
+        public string StatisticsId => $"{Height}_{Width}_{MineCount}";
 
         /// <summary>
         /// A játék vége lehetőségei, ide tartozik még az is, hogy nincs vége
@@ -85,6 +87,11 @@ namespace MinesweeperCore
             }
 
             _dig.DigCell(row, column);
+            if (IsGameOver && !_statsRecorded)
+            {
+                RecordStatistics();
+                _statsRecorded = true;
+            }
         }
 
         /// <summary>
@@ -105,6 +112,31 @@ namespace MinesweeperCore
         public void EasyMine(int row, int column)
         {
             _dig.EasyMine(row, column);
+            if (IsGameOver && !_statsRecorded)
+            {
+                RecordStatistics();
+                _statsRecorded = true;
+            }
+        }
+
+        private void RecordStatistics()
+        {
+            if (Result == GameStatus.None) return;
+
+            StatsData stats = Statistics.Get(StatisticsId);
+            stats.PlayedGames++;
+            if (Result == GameStatus.Win) stats.WinnedGames++;
+            stats.WinPercentage = stats.WinnedGames * 100 / stats.PlayedGames;
+        }
+
+        public void SaveStatistics(string path)
+        {
+            Statistics.Save(path);
+        }
+
+        public static void LoadStatistics(string path)
+        {
+            Statistics.Load(path);
         }
 
         /// <summary>

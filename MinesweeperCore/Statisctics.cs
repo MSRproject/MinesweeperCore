@@ -2,7 +2,7 @@
 {
     public class Statistics
     {
-        private static readonly Dictionary<string, StatsData> _statistics = new();
+        private static Dictionary<string, StatsData> _statistics = new();
 
         public static StatsData Get(string id)
         {
@@ -13,6 +13,16 @@
             }
 
             return stats;
+        }
+
+        public static void Save(string path)
+        {
+            new StatManager(path).Save(_statistics);
+        }
+
+        public static void Load(string path)
+        {
+            _statistics = new StatManager(path).Load();
         }
     }
 }

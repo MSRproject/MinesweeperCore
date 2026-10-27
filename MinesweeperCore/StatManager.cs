@@ -20,13 +20,16 @@ namespace MinesweeperCore
 
         public void Save(Dictionary<string, StatsData> data)
         {
-            Directory.CreateDirectory(Path.GetDirectoryName(_path)!);
+            string? directory = Path.GetDirectoryName(_path);
+            if (!string.IsNullOrEmpty(directory)) Directory.CreateDirectory(directory);
+
             string json = JsonSerializer.Serialize(data, _jsonOptions);
             File.WriteAllText(_path, json);
         }
 
         public Dictionary<string, StatsData> Load()
         {
+            if (!File.Exists(_path)) return new Dictionary<string, StatsData>();
             string json = File.ReadAllText(_path);
             Dictionary<string, StatsData>? data = JsonSerializer.Deserialize<Dictionary<string, StatsData>>(json, _jsonOptions);
 
