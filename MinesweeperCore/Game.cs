@@ -15,8 +15,19 @@ namespace MinesweeperCore
         private bool _minesGenerated;
         private bool _statsRecorded;
 
+        /// <summary>
+        /// Játéktábla magassága
+        /// </summary>
         public int Height { get; }
+
+        /// <summary>
+        /// Játéktábla szélessége
+        /// </summary>
         public int Width { get; }
+
+        /// <summary>
+        /// Jelenlegi nehézség azonosítója a statisztika számára
+        /// </summary>
         public string StatisticsId => $"{Height}_{Width}_{MineCount}";
 
         /// <summary>
@@ -24,8 +35,19 @@ namespace MinesweeperCore
         /// </summary>
         public enum GameStatus
         {
+            /// <summary>
+            /// A játék még folyamatban van, nem ért véget
+            /// </summary>
             None = -1,
+
+            /// <summary>
+            /// A játék nyerési állapotban van, vége van
+            /// </summary>
             Win = 0,
+
+            /// <summary>
+            /// A játékos aknára lépett, vesztett, vége van
+            /// </summary>
             Lose = 1
         }
 
@@ -55,12 +77,34 @@ namespace MinesweeperCore
             _statusCycle = new StatusCycle(_board.Status, _gameOver);
         }
 
-        // játéktábla adatok
+        /// <summary>
+        /// Mezők láthatósági állapota
+        /// </summary>
         public CellStatus[,] Status => _board.Status;
+
+        /// <summary>
+        /// Aknák száma
+        /// </summary>
         public int MineCount => _board.MineCount;
+
+        /// <summary>
+        /// Zészlózások száma
+        /// </summary>
         public int FlagCount => _board.FlagCount;
+
+        /// <summary>
+        /// Be nem zászlózott aknák, zászló helyesség ellenőrzés nélkül
+        /// </summary>
         public int RemainingFlags => _board.RemainingFlags;
+
+        /// <summary>
+        /// Ellenőrzés, hogy az összes cella fedve van-e a táblán
+        /// </summary>
         public bool IsAllCellsAreHidden => BoardChecker.AllCellsAreHidden(Status);
+
+        /// <summary>
+        /// A játéktábla randomgenerátorának kiindulási értéke, az első kattintás helye nem befolyásolja
+        /// </summary>
         public int? Seed => _board.Seed;
 
         /// <summary>
@@ -129,11 +173,19 @@ namespace MinesweeperCore
             stats.WinPercentage = stats.WinnedGames * 100 / stats.PlayedGames;
         }
 
+        /// <summary>
+        /// Statisztikák kirása fileba
+        /// </summary>
+        /// <param name="path">Mentés elérési útja</param>
         public void SaveStatistics(string path)
         {
             Statistics.Save(path);
         }
 
+        /// <summary>
+        /// Statisztikák betöltése fileból
+        /// </summary>
+        /// <param name="path">Mentés elérési útja</param>
         public static void LoadStatistics(string path)
         {
             Statistics.Load(path);
