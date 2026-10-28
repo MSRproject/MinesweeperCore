@@ -178,9 +178,22 @@ namespace MinesweeperCore
         {
             if (Result == GameStatus.None) return;
 
+            _timer.Stop();
             StatsData stats = Statistics.Get(StatisticsId);
             stats.PlayedGames++;
-            if (Result == GameStatus.Win) stats.WinnedGames++;
+            if (Result == GameStatus.Win)
+            {
+                stats.WinnedGames++;
+                stats.BestWinTimes.Add(new BestWinTime
+                {
+                    TimeSeconds = ElapsedSeconds,
+                    Date = DateTime.Now
+                });
+                stats.BestWinTimes = stats.BestWinTimes
+                    .OrderBy(time => time.TimeSeconds)
+                    .Take(5)
+                    .ToList();
+            }
             stats.WinPercentage = stats.WinnedGames * 100 / stats.PlayedGames;
         }
 

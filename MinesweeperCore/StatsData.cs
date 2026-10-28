@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace MinesweeperCore
+﻿namespace MinesweeperCore
 {
     public class StatsData
     {
@@ -22,6 +18,11 @@ namespace MinesweeperCore
         public int WinPercentage { get; set; }
 
         /// <summary>
+        /// Az öt legjobb győzelmi idő
+        /// </summary>
+        public List<BestWinTime> BestWinTimes { get; set; } = new();
+
+        /// <summary>
         /// Leghosszabb győzelemsorozat
         /// </summary>
         public int LongestWinStreak { get; set; }
@@ -35,5 +36,21 @@ namespace MinesweeperCore
         /// Jelenlegi sorozat
         /// </summary>
         public int CurrentStreak { get; set; }
+    }
+
+    /// <summary>
+    /// Nyerési idő és dátum
+    /// </summary>
+    public class BestWinTime
+    {
+        /// <summary>
+        /// Nyerési idő
+        /// </summary>
+        public double TimeSeconds { get; set; }
+
+        /// <summary>
+        /// Nyerés dátuma
+        /// </summary>
+        public DateTime Date { get; set; }
     }
 }
