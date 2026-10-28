@@ -11,6 +11,7 @@ namespace MinesweeperCore
         private readonly GameOver _gameOver;
         private readonly Dig _dig;
         private readonly StatusCycle _statusCycle;
+        private readonly Timer _timer = new();
         private readonly int? _seed;
         private bool _minesGenerated;
         private bool _statsRecorded;
@@ -118,6 +119,11 @@ namespace MinesweeperCore
         public bool IsGameOver => _gameOver.IsGameOver();
 
         /// <summary>
+        /// A játék kezdete óta eltelt idő másodpercben
+        /// </summary>
+        public double ElapsedSeconds => _timer.ElapsedSeconds;
+
+        /// <summary>
         /// Mező kiásása, ha első ásás aknák generálása biztonságosan
         /// </summary>
         /// <param name="row">Sor</param>
@@ -131,6 +137,9 @@ namespace MinesweeperCore
             }
 
             _dig.DigCell(row, column);
+            if (!IsGameOver) _timer.Start();
+            else _timer.Stop();
+
             if (IsGameOver && !_statsRecorded)
             {
                 RecordStatistics();
