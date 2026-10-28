@@ -31,6 +31,11 @@
         public bool MinesGenerated { get; set; }
 
         /// <summary>
+        /// Eltelt idő másodpercben
+        /// </summary>
+        public double TimerSeconds { get; set; }
+
+        /// <summary>
         /// A látható réteg: fedett, zászlós, kérdőjelezett, felfedett mezők
         /// </summary>
         public int[][] Status { get; set; }
