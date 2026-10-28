@@ -155,6 +155,8 @@ namespace MinesweeperCore
         public void Cycle(int row, int column)
         {
             _statusCycle.Cycle(row, column);
+            if (!IsGameOver) _timer.Start();
+            else _timer.Stop();
         }
 
         /// <summary>
@@ -224,6 +226,7 @@ namespace MinesweeperCore
                 Mines = MineCount,
                 Seed = _board.Seed,
                 MinesGenerated = _minesGenerated,
+                TimerSeconds = ElapsedSeconds,
                 Status = JsonArray.From(_board.Status),
                 Undercover = JsonArray.From(_board.Undercover)
             };
@@ -257,6 +260,8 @@ namespace MinesweeperCore
             _gameOver = new GameOver(_board.Status, _board.Undercover);
             _dig = new Dig(_board.Status, _board.Undercover, _gameOver);
             _statusCycle = new StatusCycle(_board.Status, _gameOver);
+            _timer.Reset(data.TimerSeconds);
+            if (!IsGameOver && data.TimerSeconds > 0) _timer.Start();
         }
     }
 }
