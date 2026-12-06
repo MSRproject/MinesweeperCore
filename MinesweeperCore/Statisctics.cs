@@ -26,6 +26,12 @@ namespace MinesweeperCore
         private static Dictionary<string, StatsData> _statistics = new();
 
         /// <summary>
+        /// A mentett statisztikákhoz tartozó nehézségazonosítók lekérése.
+        /// </summary>
+        /// <returns>A statisztikák azonosítóinak listája.</returns>
+        public static List<string> GetIds() => new(_statistics.Keys);
+
+        /// <summary>
         /// Statisztikák lekérése egy adott nehézségű pályához
         /// </summary>
         /// <param name="id">Pálya nehézségének azonosítója</param>
