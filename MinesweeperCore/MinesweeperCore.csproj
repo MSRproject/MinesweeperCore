@@ -7,7 +7,7 @@
     <Nullable>enable</Nullable>
     <GenerateDocumentationFile>true</GenerateDocumentationFile> 
 
-    <PackageId>MinesweeperCore</PackageId>
+    <PackageId>vgeri108.MinesweeperCore</PackageId>
     <Authors>vgeri108</Authors>
     <Description>A reusable core library for Minesweeper games, originally created for MinesweeperReborn.</Description>
     <PackageLicenseExpression>GPL-3.0-only</PackageLicenseExpression>
