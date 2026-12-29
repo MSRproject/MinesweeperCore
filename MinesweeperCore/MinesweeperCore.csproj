@@ -6,6 +6,13 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <GenerateDocumentationFile>true</GenerateDocumentationFile> 
+
+    <PackageId>MinesweeperCore</PackageId>
+    <Authors>vgeri108</Authors>
+    <Description>A reusable core library for Minesweeper games, originally created for MinesweeperReborn.</Description>
+    <PackageLicenseExpression>GPL-3.0-only</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/vgeri108/MinesweeperCore</RepositoryUrl>
+    <PackageTags>minesweeper;core;library</PackageTags>
   </PropertyGroup>
 
 </Project>
