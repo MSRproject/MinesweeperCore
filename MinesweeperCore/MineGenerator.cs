@@ -53,7 +53,7 @@ namespace MinesweeperCore
             Random random = new Random(seed);
             int placedMines = 0;
 
-            BlacklistCells(firstClick); // kezdő cellák kitiltása a cellák közül ahol lehet akna
+            if (CoreSettings.SafeStart) BlacklistCells(firstClick); // kezdő cellák kitiltása a cellák közül ahol lehet akna
             GetFreeCells();
 
             while (placedMines < count && _freeCells.Count > 0)
