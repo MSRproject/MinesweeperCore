@@ -33,5 +33,37 @@ namespace MinesweeperCore
         /// Biztonságos pályagenerálás. Ha be van kapcsolva az első kattintás alatt üres terület lesz.
         /// </summary>
         public static bool SafeStart = true;
+
+        // ----- Csak annak aki tudja mit csinál -----
+
+        /// <summary>
+        /// Minimum magasság ami lehet a táblának
+        /// </summary>
+        public static int MinHeight = 9;
+        
+        /// <summary>
+        /// Maximum magasság ami lehet a táblának
+        /// </summary>
+        public static int MaxHeight = 24;
+
+        /// <summary>
+        /// Minimum szélesség ami lehet a táblának
+        /// </summary>
+        public static int MinWidth = 9;
+
+        /// <summary>
+        /// Maximum szélesség ami lehet a táblának
+        /// </summary>
+        public static int MaxWidth = 30;
+
+        /// <summary>
+        /// Minimum aknák száma, aminek legalább kell lennie a táblán
+        /// </summary>
+        public static int MinMines = 0;
+
+        /// <summary>
+        /// Maximum aknák száma százalékban, vagyis a pálya hány százaléka lehet akna
+        /// </summary>
+        public static double MaxMinesPercent = 80;
     }
 }

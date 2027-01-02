@@ -79,12 +79,12 @@ namespace MinesweeperCore
         /// <param name="seed">Előre megadott seed vagy null</param>
         public Game(int height, int width, int mines, int? seed = null)
         {
-            double maxMines = height * width * 0.80;
-            if (height < 9) throw new ArgumentOutOfRangeException(nameof(height), "A magasság nem lehet kisebb mint 9!");
-            if (width < 9) throw new ArgumentOutOfRangeException(nameof(width), "A szélesség nem lehet kisebb mint 9!");
-            if (height > 24) throw new ArgumentOutOfRangeException(nameof(height), "A magasság nem lehet nagyobb mint 24!");
-            if (width > 30) throw new ArgumentOutOfRangeException(nameof(width), "A szélesség nem lehet nagyobb mint 30!");
-            if (mines < 0 || mines > maxMines) throw new ArgumentOutOfRangeException(nameof(mines), "Nincs, vagy túl sok akna van megadva.");
+            double maxMines = height * width * CoreSettings.MaxMinesPercent/100;
+            if (height < CoreSettings.MinHeight) throw new ArgumentOutOfRangeException(nameof(height), $"A magasság nem lehet kisebb mint {CoreSettings.MinHeight}!");
+            if (width < CoreSettings.MinWidth) throw new ArgumentOutOfRangeException(nameof(width), $"A szélesség nem lehet kisebb mint {CoreSettings.MinWidth}!");
+            if (height > CoreSettings.MaxHeight) throw new ArgumentOutOfRangeException(nameof(height), $"A magasság nem lehet nagyobb mint {CoreSettings.MaxHeight}!");
+            if (width > CoreSettings.MaxWidth) throw new ArgumentOutOfRangeException(nameof(width), $"A szélesség nem lehet nagyobb mint {CoreSettings.MaxWidth}!");
+            if (mines < CoreSettings.MinMines || mines > maxMines) throw new ArgumentOutOfRangeException(nameof(mines), "Nincs, vagy túl sok akna van megadva.");
 
             Height = height;
             Width = width;
